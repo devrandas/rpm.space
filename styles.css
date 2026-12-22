@@ -5,3 +5,14 @@ a{color:inherit;text-decoration:none}button,input,select{font:inherit}.site-head
 @media(max-width:760px){.site-header{height:60px;padding:0 14px;gap:8px}.desktop-nav{display:none}.brand{font-size:20px}.brand-mark{width:32px;height:32px}.search-box{width:min(40vw,180px);height:36px}.header-actions{gap:7px}.icon-button{width:36px;height:36px}.menu-toggle{display:grid}.mobile-menu{top:60px}.page-shell{padding:17px 13px 28px}.game-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.game-art{aspect-ratio:1.32;padding:7px}.game-info{padding:9px}.game-name{font-size:13px}.play-button{padding:7px 9px;font-size:9px}.compact h1{font-size:23px}.section-subtitle{font-size:10px}.games-section{margin-top:15px}.small-note{margin-top:19px;padding:12px}footer{padding:15px;gap:9px;flex-wrap:wrap}footer span:nth-child(2){display:none}}
 @media(min-width:761px) and (max-width:900px){.game-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+/* RPM.SPACE brand logo and startup splash */
+.brand-mark.brand-image{width:39px;height:39px;padding:0;background:transparent;border-radius:12px;overflow:hidden;box-shadow:none}
+.brand-mark.brand-image img{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}
+.app-splash{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:22px;background:radial-gradient(circle at 50% 38%,#b7ff72 0%,#63e36e 52%,#27bd65 100%);opacity:1;visibility:visible;transition:opacity .55s ease,visibility .55s ease}
+.app-splash>img{display:block;width:min(100vw,460px);height:min(100dvh,820px);object-fit:contain;filter:drop-shadow(0 16px 28px rgba(10,90,42,.18))}
+.app-splash.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
+.splash-loader{width:34px;height:4px;border-radius:9px;background:rgba(255,255,255,.45);overflow:hidden;position:absolute;bottom:max(24px,env(safe-area-inset-bottom))}
+.splash-loader:after{content:"";display:block;width:45%;height:100%;border-radius:inherit;background:#fff;animation:splash-progress 1s ease-in-out infinite alternate}
+@keyframes splash-progress{from{transform:translateX(0)}to{transform:translateX(125%)}}
+@media(prefers-reduced-motion:reduce){.app-splash,.splash-loader:after{transition:none;animation:none}}
