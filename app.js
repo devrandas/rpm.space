@@ -7,7 +7,7 @@ const games = [
  {id:"jumping-frog",name:"Jumping Frog",category:"Arcade",icon:"fa-solid fa-frog",colors:["#d4efae","#9dce78"],image:"./Jumping%20Frog/icons/icon-512.png",url:"./Jumping%20Frog/",description:"Jump through a lively frog adventure."},
  {id:"watermelon-juice-filler",name:"Watermelon Juice Filler",category:"Casual",icon:"fa-solid fa-glass-water",colors:["#ffd0c4","#f59c9b"],image:"./Watermelon%20Juice%20Filler/icons/icon-512.png",url:"./Watermelon%20Juice%20Filler/",description:"A fun watermelon juice-filling game."},
  {id:"animal-rescue",name:"Animal Rescue",category:"Adventure",icon:"fa-solid fa-heart",colors:["#c9edb8","#82c99a"],image:"./Animal%20Rescue/Animal%20Rescue_Html/icons/icon-512.png",url:"./Animal%20Rescue/Animal%20Rescue_Html/",description:"Rescue animals in this colorful adventure."},
- {id:"color-fun",name:"Color Fun",category:"Casual",icon:"fa-solid fa-palette",colors:["#f7d2e8","#c8b5ef"],image:"./Color%20Fun/Color%20Fun_Html/icons/icon-512.png",url:"./Color%20Fun/Color%20Fun_Html/",description:"A bright and relaxing color game."}
+ {id:"color-fun",name:"Color Fun",category:"Casual",icon:"fa-solid fa-palette",colors:["#f7d2e8","#c8b5ef"],image:"./Color%20Fun/Color%20Fun_Html/icons/icon-256.png",url:"./Color%20Fun/Color%20Fun_Html/",description:"A bright and relaxing color game."}
 ];
 const categories=["All games","Puzzle","Arcade","Action","Adventure","Casual"];
 let activeCategory="All games";
