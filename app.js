@@ -6,6 +6,8 @@ const games = [
  {id:"cat-challenge",name:"Cat Challenge",category:"Casual",emoji:"🐱",colors:["#f5c4d7","#dc8eaa"],url:"./Cat%20Challenge/",description:"A playful cat challenge."},
  {id:"jumping-frog",name:"Jumping Frog",category:"Arcade",emoji:"🐸",colors:["#b5df8e","#6aaf58"],url:"./Jumping%20Frog/",description:"Jump through a lively frog adventure."},
  {id:"watermelon-juice-filler",name:"Watermelon Juice Filler",category:"Casual",emoji:"🍉",colors:["#f8b5a7","#e66d68"],url:"./Watermelon%20Juice%20Filler/",description:"A fun watermelon juice-filling game."},
+ {id:"animal-rescue",name:"Animal Rescue",category:"Adventure",emoji:"🐾",colors:["#b7e2b1","#5eaa79"],url:"./Animal%20Rescue/Animal%20Rescue_Html/",description:"Rescue animals in this colorful adventure."},
+ {id:"color-fun",name:"Color Fun",category:"Casual",emoji:"🎨",colors:["#f4c1e1","#9a82df"],url:"./Color%20Fun/Color%20Fun_Html/",description:"A bright and relaxing color game."},
  {id:"yulegeyu",name:"YuLeGeYu",category:"Puzzle",emoji:"🐟",colors:["#8bd7d0","#42a7a0"],status:"Coming soon",description:"A relaxing tile-matching challenge."},
  {id:"block-puzzle",name:"Block Puzzle",category:"Puzzle",emoji:"🧱",colors:["#ffbd85","#ed875c"],status:"Coming soon"},
  {id:"fruit-merge",name:"Fruit Merge",category:"Casual",emoji:"🍉",colors:["#ffb6c5","#e76c91"],status:"Coming soon"},
