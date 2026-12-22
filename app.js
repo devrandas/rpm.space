@@ -73,6 +73,31 @@
       menuButton.innerHTML = '<i class="fa-solid fa-bars"></i>';
     }));
   }
+
+  // Native share sheet on supported devices; copy-link fallback elsewhere.
+  grid.addEventListener("click", async event => {
+    const button = event.target.closest("[data-share-url]");
+    if (!button) return;
+    const url = new URL(button.dataset.shareUrl, window.location.href).href;
+    const title = button.dataset.shareTitle || "RPM.SPACE game";
+    const original = button.innerHTML;
+    try {
+      if (navigator.share) {
+        await navigator.share({ title, text: "Play " + title + " on RPM.SPACE", url });
+      } else if (navigator.clipboard && window.isSecureContext) {
+        await navigator.clipboard.writeText(url);
+        button.innerHTML = '<i class="fa-solid fa-check" aria-hidden="true"></i><span>Copied</span>';
+        window.setTimeout(() => { button.innerHTML = original; }, 1800);
+      } else {
+        window.prompt("Copy this game link:", url);
+      }
+    } catch (error) {
+      if (error && error.name !== "AbortError") {
+        try { window.prompt("Copy this game link:", url); } catch (_) {}
+      }
+    }
+  });
+
   const year = document.getElementById("year");
   if (year) year.textContent = String(new Date().getFullYear());
   render();
