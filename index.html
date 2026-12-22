@@ -49,9 +49,9 @@
       };
       const image = splash.querySelector('img');
       image.addEventListener('error', dismiss, { once: true });
-      window.addEventListener('load', () => window.setTimeout(dismiss, 850), { once: true });
-      window.setTimeout(dismiss, 4000);
+      window.setTimeout(dismiss, 1100);
+      
     })();
   </script>
-  <script src="./app.js"></script>
+  <script src="./app.js" defer></script>
 </body></html>
