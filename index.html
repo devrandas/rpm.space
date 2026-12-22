@@ -2,17 +2,25 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#eff8ed"><meta name="description" content="RPM.SPACE — sweet, playful games for every moment.">
+  <meta name="theme-color" content="#58d96a"><meta name="description" content="RPM.SPACE — sweet, playful games for every moment.">
+  <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
   <title>RPM.SPACE — Play something fun</title>
-  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="./assets/logo.png" type="image/png">
+  <link rel="apple-touch-icon" href="./assets/logo.png">
+  <link rel="preload" as="image" href="./assets/logo.png">
+  <link rel="preload" as="image" href="./assets/splashscreen.png">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
+  <div class="app-splash" id="appSplash" role="status" aria-label="Loading RPM.SPACE">
+    <img src="./assets/splashscreen.png" alt="RPM.SPACE" fetchpriority="high">
+    <span class="splash-loader" aria-hidden="true"></span>
+  </div>
   <header class="site-header">
-    <a class="brand" href="./" aria-label="RPM.SPACE home"><span class="brand-mark"><i class="fa-solid fa-gamepad"></i></span><span>RPM<span class="brand-dot">.</span>SPACE</span></a>
+    <a class="brand" href="./" aria-label="RPM.SPACE home"><span class="brand-mark brand-image"><img src="./assets/logo.png" alt=""></span><span>RPM<span class="brand-dot">.</span>SPACE</span></a>
     <nav class="desktop-nav" aria-label="Main navigation"><a class="nav-link active" href="#all-games">Games</a><a class="nav-link" href="#all-games">Popular</a><a class="nav-link" href="#new-games">New games</a></nav>
     <div class="header-actions">
       <label class="search-box"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input id="searchInput" type="search" placeholder="Find a game..." aria-label="Search games"></label>
@@ -31,5 +39,19 @@
     <section class="small-note" id="new-games"><span class="note-icon"><i class="fa-solid fa-seedling"></i></span><div><strong>More happy games are growing!</strong><p>Fresh little adventures are coming soon.</p></div></section>
   </main>
   <footer><a class="footer-brand" href="./">RPM.SPACE</a><span>Play • Smile • Repeat</span><span>© <span id="year"></span> RPM.SPACE</span></footer>
+  <script>
+    (() => {
+      const splash = document.getElementById('appSplash');
+      if (!splash) return;
+      const dismiss = () => {
+        splash.classList.add('is-hidden');
+        window.setTimeout(() => splash.remove(), 650);
+      };
+      const image = splash.querySelector('img');
+      image.addEventListener('error', dismiss, { once: true });
+      window.addEventListener('load', () => window.setTimeout(dismiss, 850), { once: true });
+      window.setTimeout(dismiss, 4000);
+    })();
+  </script>
   <script src="./app.js"></script>
 </body></html>
