@@ -1,21 +1,79 @@
-const games = [
- {id:"sticky-monkey",name:"Sticky Monkey",category:"Arcade",icon:"fa-solid fa-monkey",colors:["#c9edb8","#82c99a"],image:"./Sticky%20Monkey/icons/icon-256.png",url:"./Sticky%20Monkey/",description:"A fun physics-based monkey adventure."},
- {id:"tile-match",name:"Tile Match",category:"Puzzle",icon:"fa-solid fa-puzzle-piece",colors:["#d5d0ff","#a9a0ed"],image:"./Tile%20Match/icons/icon-512.png",url:"./Tile%20Match/",description:"Match tiles and clear the board."},
- {id:"zombie-breaker",name:"Zombie Breaker",category:"Action",icon:"fa-solid fa-skull",colors:["#c7e6b6","#8fbd86"],image:"./Zombie%20Breaker/icons/icon-256.png",url:"./Zombie%20Breaker/",description:"Break through the zombie challenge."},
- {id:"animal-puzzle",name:"Animal Puzzle",category:"Puzzle",icon:"fa-solid fa-paw",colors:["#d7efc9","#a5d49a"],image:"./Animal%20Puzzle/icons/icon-512.png",url:"./Animal%20Puzzle/",description:"A cheerful animal-themed puzzle game."},
- {id:"cat-challenge",name:"Cat Challenge",category:"Casual",icon:"fa-solid fa-cat",colors:["#f8d5e2","#edacc7"],image:"./Cat%20Challenge/icons/icon-512.png",url:"./Cat%20Challenge/",description:"A playful cat challenge."},
- {id:"jumping-frog",name:"Jumping Frog",category:"Arcade",icon:"fa-solid fa-frog",colors:["#d4efae","#9dce78"],image:"./Jumping%20Frog/icons/icon-512.png",url:"./Jumping%20Frog/",description:"Jump through a lively frog adventure."},
- {id:"watermelon-juice-filler",name:"Watermelon Juice Filler",category:"Casual",icon:"fa-solid fa-glass-water",colors:["#ffd0c4","#f59c9b"],image:"./Watermelon%20Juice%20Filler/icons/icon-512.png",url:"./Watermelon%20Juice%20Filler/",description:"A fun watermelon juice-filling game."},
- {id:"animal-rescue",name:"Animal Rescue",category:"Adventure",icon:"fa-solid fa-heart",colors:["#c9edb8","#82c99a"],image:"./Animal%20Rescue/Animal%20Rescue_Html/icons/icon-512.png",url:"./Animal%20Rescue/Animal%20Rescue_Html/",description:"Rescue animals in this colorful adventure."},
- {id:"color-fun",name:"Color Fun",category:"Casual",icon:"fa-solid fa-palette",colors:["#f7d2e8","#c8b5ef"],image:"./Color%20Fun/Color%20Fun_Html/icons/icon-256.png",url:"./Color%20Fun/Color%20Fun_Html/",description:"A bright and relaxing color game."}
-];
-const categories=["All games","Puzzle","Arcade","Action","Adventure","Casual"];
-let activeCategory="All games";
-const grid=document.querySelector("#gameGrid"),search=document.querySelector("#searchInput"),strip=document.querySelector("#categoryStrip");
-function renderCategories(){strip.innerHTML=categories.map(c=>`<button class="category-chip ${c===activeCategory?"active":""}" data-category="${c}">${c}</button>`).join("");}
-function renderGames(){const q=search.value.trim().toLowerCase();let list=games.filter(g=>(activeCategory==="All games"||g.category===activeCategory)&&g.name.toLowerCase().includes(q));grid.innerHTML=list.map(g=>`<article class="game-card"><a class="game-art" href="${g.url}" aria-label="Play ${g.name}" style="--art-a:${g.colors[0]};--art-b:${g.colors[1]}"><img src="${g.image}" alt="${g.name} game thumbnail" loading="lazy" onerror="this.remove();this.parentElement.insertAdjacentHTML('beforeend','<span class="game-emoji"><i class=\u0022${g.icon}\u0022 aria-hidden=\u0022true\u0022></i></span>')"><span class="art-play"><i class="fa-solid fa-play"></i> Play</span></a><div class="game-info"><div><h2 class="game-name">${g.name}</h2><p class="game-category">${g.category}</p></div><a class="play-button" href="${g.url}" aria-label="Play ${g.name}">Play <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div></article>`).join("");document.querySelector("#gameCount").textContent=list.length+" games";document.querySelector("#listHeading").textContent=activeCategory==="All games"?"All games":activeCategory;document.querySelector("#emptyState").hidden=list.length!==0;}
-strip.addEventListener("click",e=>{const b=e.target.closest("[data-category]");if(!b)return;activeCategory=b.dataset.category;renderCategories();renderGames();});
-search.addEventListener("input",renderGames);document.querySelector("#resetFilters").addEventListener("click",()=>{activeCategory="All games";search.value="";renderCategories();renderGames();});
-const body=document.body;function setTheme(t){body.classList.toggle("dark",t==="dark");localStorage.setItem("rpm-theme",t);document.querySelector('meta[name="theme-color"]').content=t==="dark"?"#17221b":"#eff8ed";document.querySelector("#themeToggle").innerHTML=t==="dark"?'<i class="fa-regular fa-moon"></i>':'<i class="fa-regular fa-sun"></i>';}setTheme(localStorage.getItem("rpm-theme")||"light");document.querySelector("#themeToggle").addEventListener("click",()=>setTheme(body.classList.contains("dark")?"light":"dark"));document.querySelector("#mobileTheme").addEventListener("click",()=>setTheme(body.classList.contains("dark")?"light":"dark"));
-const menu=document.querySelector("#mobileMenu"),menuButton=document.querySelector("#menuToggle");menuButton.addEventListener("click",()=>{const open=menu.hidden;menu.hidden=!open;menuButton.setAttribute("aria-expanded",String(open));menuButton.innerHTML=open?'<i class="fa-solid fa-xmark"></i>':'<i class="fa-solid fa-bars"></i>';});menu.querySelectorAll("a").forEach(a=>a.addEventListener("click",()=>{menu.hidden=true;menuButton.setAttribute("aria-expanded","false");menuButton.innerHTML='<i class="fa-solid fa-bars"></i>';}));
-document.querySelector("#year").textContent=new Date().getFullYear();renderCategories();renderGames();
+(() => {
+  "use strict";
+  const grid = document.getElementById("gameGrid");
+  const search = document.getElementById("searchInput");
+  const strip = document.getElementById("categoryStrip");
+  const count = document.getElementById("gameCount");
+  const heading = document.getElementById("listHeading");
+  const empty = document.getElementById("emptyState");
+  if (!grid || !search || !strip || !count || !heading || !empty) return;
+
+  const cards = Array.from(grid.querySelectorAll("[data-game-card]"));
+  let activeCategory = "All games";
+
+  function render() {
+    const query = search.value.trim().toLocaleLowerCase();
+    let visible = 0;
+    cards.forEach(card => {
+      const name = (card.dataset.name || "").toLocaleLowerCase();
+      const category = card.dataset.category || "";
+      const show = (activeCategory === "All games" || category === activeCategory) && name.includes(query);
+      card.hidden = !show;
+      if (show) visible++;
+    });
+    count.textContent = visible + (visible === 1 ? " game" : " games");
+    heading.textContent = activeCategory === "All games" ? "All games" : activeCategory;
+    empty.hidden = visible !== 0;
+  }
+
+  strip.addEventListener("click", event => {
+    const button = event.target.closest("[data-category]");
+    if (!button) return;
+    activeCategory = button.dataset.category || "All games";
+    strip.querySelectorAll("[data-category]").forEach(item => item.classList.toggle("active", item === button));
+    render();
+  });
+  search.addEventListener("input", render);
+  const reset = document.getElementById("resetFilters");
+  if (reset) reset.addEventListener("click", () => {
+    activeCategory = "All games";
+    search.value = "";
+    strip.querySelectorAll("[data-category]").forEach(item => item.classList.toggle("active", item.dataset.category === activeCategory));
+    render();
+  });
+
+  const body = document.body;
+  const themeToggle = document.getElementById("themeToggle");
+  const mobileTheme = document.getElementById("mobileTheme");
+  function setTheme(theme) {
+    body.classList.toggle("dark", theme === "dark");
+    try { localStorage.setItem("rpm-theme", theme); } catch (_) {}
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.content = theme === "dark" ? "#17221b" : "#eff8ed";
+    if (themeToggle) themeToggle.innerHTML = theme === "dark" ? '<i class="fa-regular fa-moon"></i>' : '<i class="fa-regular fa-sun"></i>';
+  }
+  let savedTheme = "light";
+  try { savedTheme = localStorage.getItem("rpm-theme") || "light"; } catch (_) {}
+  setTheme(savedTheme);
+  if (themeToggle) themeToggle.addEventListener("click", () => setTheme(body.classList.contains("dark") ? "light" : "dark"));
+  if (mobileTheme) mobileTheme.addEventListener("click", () => setTheme(body.classList.contains("dark") ? "light" : "dark"));
+
+  const menu = document.getElementById("mobileMenu");
+  const menuButton = document.getElementById("menuToggle");
+  if (menu && menuButton) {
+    menuButton.addEventListener("click", () => {
+      const open = menu.hidden;
+      menu.hidden = !open;
+      menuButton.setAttribute("aria-expanded", String(open));
+      menuButton.innerHTML = open ? '<i class="fa-solid fa-xmark"></i>' : '<i class="fa-solid fa-bars"></i>';
+    });
+    menu.querySelectorAll("a").forEach(link => link.addEventListener("click", () => {
+      menu.hidden = true;
+      menuButton.setAttribute("aria-expanded", "false");
+      menuButton.innerHTML = '<i class="fa-solid fa-bars"></i>';
+    }));
+  }
+  const year = document.getElementById("year");
+  if (year) year.textContent = String(new Date().getFullYear());
+  render();
+})();
