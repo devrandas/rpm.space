@@ -1,18 +1,36 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#58d96a"><meta name="description" content="RPM.SPACE — sweet, playful games for every moment.">
-  <meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <title>RPM.SPACE — Play something fun</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#58d96a">
+  <meta name="description" content="Discover and play free browser games on RPM.SPACE. Explore casual, puzzle, arcade, action and adventure games on desktop and mobile.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://raihaanapustakamedia.space/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="RPM.SPACE — Play free browser games">
+  <meta property="og:description" content="Discover casual, puzzle, arcade and adventure games. Play something fun on RPM.SPACE.">
+  <meta property="og:url" content="https://raihaanapustakamedia.space/">
+  <meta property="og:site_name" content="RPM.SPACE">
+  <title>RPM.SPACE — Play free browser games</title>
   <link rel="icon" href="./assets/logo.png" type="image/png">
   <link rel="apple-touch-icon" href="./assets/logo.png">
   <link rel="preload" as="image" href="./assets/logo.png">
   <link rel="preload" as="image" href="./assets/splashscreen.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link rel="stylesheet" href="./styles.css">
+  <script type="application/ld+json">
+  {
+    "@context":"https://schema.org",
+    "@type":"WebSite",
+    "name":"RPM.SPACE",
+    "url":"https://raihaanapustakamedia.space/",
+    "description":"A browser game portal featuring casual, puzzle, arcade, action and adventure games."
+  }
+  </script>
 </head>
 <body>
   <div class="app-splash" id="appSplash" role="status" aria-label="Loading RPM.SPACE">
@@ -21,37 +39,57 @@
   </div>
   <header class="site-header">
     <a class="brand" href="./" aria-label="RPM.SPACE home"><span class="brand-mark brand-image"><img src="./assets/logo.png" alt=""></span><span>RPM<span class="brand-dot">.</span>SPACE</span></a>
-    <nav class="desktop-nav" aria-label="Main navigation"><a class="nav-link active" href="#all-games">Games</a><a class="nav-link" href="#all-games">Popular</a><a class="nav-link" href="#new-games">New games</a></nav>
+    <nav class="desktop-nav" aria-label="Main navigation"><a class="nav-link active" href="#all-games">Games</a><a class="nav-link" href="#popular-games">Popular</a><a class="nav-link" href="#new-games">New games</a></nav>
     <div class="header-actions">
       <label class="search-box"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input id="searchInput" type="search" placeholder="Find a game..." aria-label="Search games"></label>
       <button class="icon-button theme-toggle" id="themeToggle" aria-label="Switch color theme" title="Switch theme"><i class="fa-regular fa-sun"></i></button>
       <button class="icon-button menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
     </div>
   </header>
-  <div class="mobile-menu" id="mobileMenu" hidden><a href="#all-games">All games</a><a href="#all-games">Popular games</a><a href="#new-games">New games</a><button id="mobileTheme"><i class="fa-solid fa-circle-half-stroke"></i> Toggle light / dark mode</button></div>
+  <div class="mobile-menu" id="mobileMenu" hidden><a href="#all-games">All games</a><a href="#popular-games">Popular games</a><a href="#new-games">New games</a><button id="mobileTheme"><i class="fa-solid fa-circle-half-stroke"></i> Toggle light / dark mode</button></div>
   <main class="page-shell">
-    <section class="category-section" aria-label="Game categories"><div class="category-strip" id="categoryStrip"></div></section>
+    <section class="category-section" aria-label="Game categories">
+      <div class="category-strip" id="categoryStrip">
+        <button class="category-chip active" type="button" data-category="All games">All games</button>
+        <button class="category-chip" type="button" data-category="Puzzle">Puzzle</button>
+        <button class="category-chip" type="button" data-category="Arcade">Arcade</button>
+        <button class="category-chip" type="button" data-category="Action">Action</button>
+        <button class="category-chip" type="button" data-category="Adventure">Adventure</button>
+        <button class="category-chip" type="button" data-category="Casual">Casual</button>
+      </div>
+    </section>
+    <section class="intro-copy" aria-labelledby="intro-title">
+      <h1 id="intro-title">Find a game for your next break</h1>
+      <p>Welcome to RPM.SPACE, a growing collection of browser games you can enjoy in your own time. Browse different genres, choose a game, and play directly in your browser. The catalogue is designed for quick discovery on desktop, tablet, and mobile devices.</p>
+    </section>
     <section class="games-section" id="all-games">
-      <div class="section-heading compact"><div><h1 id="listHeading">All games</h1><p class="section-subtitle">Pick a game and let the fun begin!</p></div><span class="game-count" id="gameCount">0 games</span></div>
-      <div class="game-grid" id="gameGrid"></div>
+      <div class="section-heading compact"><div><h2 id="listHeading">All games</h2><p class="section-subtitle">Choose a game and start playing.</p></div><span class="game-count" id="gameCount">9 games</span></div>
+      <div class="game-grid" id="gameGrid">
+        <article class="game-card" data-game-card data-name="Sticky Monkey" data-category="Arcade"><a class="game-art" href="./Sticky%20Monkey/" aria-label="Play Sticky Monkey" style="--art-a:#c9edb8;--art-b:#82c99a"><img src="./Sticky%20Monkey/icons/icon-256.png" alt="Sticky Monkey game artwork" loading="lazy"><span class="art-play"><i class="fa-solid fa-play"></i> Play</span></a><div class="game-info"><div><h3 class="game-name">Sticky Monkey</h3><p class="game-category">Arcade</p><p class="game-description">A physics-based monkey adventure with a playful arcade feel.</p></div><a class="play-button" href="./Sticky%20Monkey/">Play <i class="fa-solid fa-arrow-right"></i></a></div></article>
+        <article class="game-card" data-game-card data-name="Tile Match" data-category="Puzzle"><a class="game-art" href="./Tile%20Match/" aria-label="Play Tile Match" style="--art-a:#d5d0ff;--art-b:#a9a0ed"><img src="./Tile%20Match/icons/icon-512.png" alt="Tile Match game artwork" loading="lazy"><span class="art-play"><i class="fa-solid fa-play"></i> Play</span></a><div class="game-info"><div><h3 class="game-name">Tile Match</h3><p class="game-category">Puzzle</p><p class="game-description">A tile-matching puzzle for a relaxed brain break.</p></div><a class="play-button" href="./Tile%20Match/">Play <i class="fa-solid fa-arrow-right"></i></a></div></article>
+        <article class="game-card" data-game-card data-name="Zombie Breaker" data-category="Action"><a class="game-art" href="./Zombie%20Breaker/" aria-label="Play Zombie Breaker" style="--art-a:#c7e6b6;--art-b:#8fbd86"><img src="./Zombie%20Breaker/icons/icon-256.png" alt="Zombie Breaker game artwork" loading="lazy"><span class="art-play"><i class="fa-solid fa-play"></i> Play</span></a><div class="game-info"><div><h3 class="game-name">Zombie Breaker</h3><p class="game-category">Action</p><p class="game-description">An action-themed challenge set in a zombie world.</p></div><a class="play-button" href="./Zombie%20Breaker/">Play <i class="fa-solid fa-arrow-right"></i></a></div></article>
+        <article class="game-card" data-game-card data-name="Animal Puzzle" data-category="Puzzle"><a class="game-art" href="./Animal%20Puzzle/" aria-label="Play Animal Puzzle" style="--art-a:#d7efc9;--art-b:#a5d49a"><img src="./Animal%20Puzzle/icons/icon-512.png" alt="Animal Puzzle game artwork" loading="lazy"><span class="art-play"><i class="fa-solid fa-play"></i> Play</span></a><div class="game-info"><div><h3 class="game-name">Animal Puzzle</h3><p class="game-category">Puzzle</p><p class="game-description">An animal-themed puzzle experience for casual play.</p></div><a class="play-button" href="./Animal%20Puzzle/">Play <i class="fa-solid fa-arrow-right"></i></a></div></article>
+        <article class="game-card" data-game-card data-name="Cat Challenge" data-category="Casual"><a class="game-art" href="./Cat%20Challenge/" aria-label="Play Cat Challenge" style="--art-a:#f8d5e2;--art-b:#edacc7"><img src="./Cat%20Challenge/icons/icon-512.png" alt="Cat Challenge game artwork" loading="lazy"><span class="art-play"><i class="fa-solid fa-play"></i> Play</span></a><div class="game-info"><div><h3 class="game-name">Cat Challenge</h3><p class="game-category">Casual</p><p class="game-description">A light-hearted casual challenge featuring a cat theme.</p></div><a class="play-button" href="./Cat%20Challenge/">Play <i class="fa-solid fa-arrow-right"></i></a></div></article>
+        <article class="game-card" data-game-card data-name="Jumping Frog" data-category="Arcade"><a class="game-art" href="./Jumping%20Frog/" aria-label="Play Jumping Frog" style="--art-a:#d4efae;--art-b:#9dce78"><img src="./Jumping%20Frog/icons/icon-512.png" alt="Jumping Frog game artwork" loading="lazy"><span class="art-play"><i class="fa-solid fa-play"></i> Play</span></a><div class="game-info"><div><h3 class="game-name">Jumping Frog</h3><p class="game-category">Arcade</p><p class="game-description">A colourful frog-themed arcade adventure.</p></div><a class="play-button" href="./Jumping%20Frog/">Play <i class="fa-solid fa-arrow-right"></i></a></div></article>
+        <article class="game-card" data-game-card data-name="Watermelon Juice Filler" data-category="Casual"><a class="game-art" href="./Watermelon%20Juice%20Filler/" aria-label="Play Watermelon Juice Filler" style="--art-a:#ffd0c4;--art-b:#f59c9b"><img src="./Watermelon%20Juice%20Filler/icons/icon-512.png" alt="Watermelon Juice Filler game artwork" loading="lazy"><span class="art-play"><i class="fa-solid fa-play"></i> Play</span></a><div class="game-info"><div><h3 class="game-name">Watermelon Juice Filler</h3><p class="game-category">Casual</p><p class="game-description">A colourful casual game inspired by watermelon juice.</p></div><a class="play-button" href="./Watermelon%20Juice%20Filler/">Play <i class="fa-solid fa-arrow-right"></i></a></div></article>
+        <article class="game-card" data-game-card data-name="Animal Rescue" data-category="Adventure"><a class="game-art" href="./Animal%20Rescue/Animal%20Rescue_Html/" aria-label="Play Animal Rescue" style="--art-a:#c9edb8;--art-b:#82c99a"><img src="./Animal%20Rescue/Animal%20Rescue_Html/icons/icon-512.png" alt="Animal Rescue game artwork" loading="lazy"><span class="art-play"><i class="fa-solid fa-play"></i> Play</span></a><div class="game-info"><div><h3 class="game-name">Animal Rescue</h3><p class="game-category">Adventure</p><p class="game-description">A colourful animal-rescue adventure game.</p></div><a class="play-button" href="./Animal%20Rescue/Animal%20Rescue_Html/">Play <i class="fa-solid fa-arrow-right"></i></a></div></article>
+        <article class="game-card" data-game-card data-name="Color Fun" data-category="Casual"><a class="game-art" href="./Color%20Fun/Color%20Fun_Html/" aria-label="Play Color Fun" style="--art-a:#f7d2e8;--art-b:#c8b5ef"><img src="./Color%20Fun/Color%20Fun_Html/icons/icon-256.png" alt="Color Fun game artwork" loading="lazy"><span class="art-play"><i class="fa-solid fa-play"></i> Play</span></a><div class="game-info"><div><h3 class="game-name">Color Fun</h3><p class="game-category">Casual</p><p class="game-description">A bright, easy-going colour game for a short break.</p></div><a class="play-button" href="./Color%20Fun/Color%20Fun_Html/">Play <i class="fa-solid fa-arrow-right"></i></a></div></article>
+      </div>
       <div class="empty-state" id="emptyState" hidden><span><i class="fa-solid fa-gamepad"></i></span><h3>No games found</h3><p>Try another search or category.</p><button class="text-button" id="resetFilters">Clear filters</button></div>
     </section>
-    <section class="small-note" id="new-games"><span class="note-icon"><i class="fa-solid fa-seedling"></i></span><div><strong>More happy games are growing!</strong><p>Fresh little adventures are coming soon.</p></div></section>
+    <section class="small-note" id="new-games"><span class="note-icon"><i class="fa-solid fa-seedling"></i></span><div><strong>More games are on the way</strong><p>We review new additions before including them in the public catalogue.</p></div></section>
   </main>
-  <footer class="site-footer"><a class="footer-brand" href="./">RPM.SPACE</a><span>Play • Smile • Repeat</span><nav class="footer-links" aria-label="Legal and information"><a href="./about.html">About</a><a href="./contact.html">Contact</a><a href="./privacy-policy.html">Privacy Policy</a><a href="./terms.html">Terms</a><a href="./disclaimer.html">Disclaimer</a><a href="./dmca.html">DMCA</a><a href="./editorial-policy.html">Editorial Policy</a></nav><span>© <span id="year"></span> RPM.SPACE</span></footer>
+  <footer class="site-footer"><a class="footer-brand" href="./">RPM.SPACE</a><span>Play • Smile • Repeat</span><nav class="footer-links" aria-label="Legal and information"><a href="./about.html">About</a><a href="./contact.html">Contact</a><a href="./privacy-policy.html">Privacy Policy</a><a href="./terms.html">Terms</a><a href="./disclaimer.html">Disclaimer</a><a href="./dmca.html">DMCA</a><a href="./editorial-policy.html">Editorial Policy</a></nav><span>© <span id="year">2026</span> RPM.SPACE</span></footer>
   <script>
     (() => {
       const splash = document.getElementById('appSplash');
       if (!splash) return;
-      const dismiss = () => {
-        splash.classList.add('is-hidden');
-        window.setTimeout(() => splash.remove(), 650);
-      };
+      const dismiss = () => { splash.classList.add('is-hidden'); window.setTimeout(() => splash.remove(), 650); };
       const image = splash.querySelector('img');
-      image.addEventListener('error', dismiss, { once: true });
-      window.setTimeout(dismiss, 1100);
-      
+      if (image) image.addEventListener('error', dismiss, { once: true });
+      window.setTimeout(dismiss, 900);
     })();
   </script>
   <script src="./app.js" defer></script>
-</body></html>
+</body>
+</html>
