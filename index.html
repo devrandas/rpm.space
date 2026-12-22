@@ -7,27 +7,28 @@
   <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
   <link rel="stylesheet" href="./styles.css">
 </head>
 <body>
   <header class="site-header">
-    <a class="brand" href="./" aria-label="RPM.SPACE home"><span class="brand-mark">R</span><span>RPM<span class="brand-dot">.</span>SPACE</span></a>
-    <nav class="desktop-nav" aria-label="Main navigation"><a class="nav-link active" href="#all-games">Games</a><a class="nav-link" href="#popular">Popular</a><a class="nav-link" href="#new-games">New games</a></nav>
+    <a class="brand" href="./" aria-label="RPM.SPACE home"><span class="brand-mark"><i class="fa-solid fa-gamepad"></i></span><span>RPM<span class="brand-dot">.</span>SPACE</span></a>
+    <nav class="desktop-nav" aria-label="Main navigation"><a class="nav-link active" href="#all-games">Games</a><a class="nav-link" href="#all-games">Popular</a><a class="nav-link" href="#new-games">New games</a></nav>
     <div class="header-actions">
-      <label class="search-box"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m16 16 4 4"></path></svg><input id="searchInput" type="search" placeholder="Find a game..." aria-label="Search games"></label>
-      <button class="icon-button theme-toggle" id="themeToggle" aria-label="Switch color theme" title="Switch theme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v2m0 14v2M3 12h2m14 0h2M5.64 5.64l1.42 1.42m9.88 9.88 1.42 1.42m0-12.72-1.42 1.42m-9.88 9.88-1.42 1.42"></path><circle cx="12" cy="12" r="4"></circle></svg></button>
-      <button class="icon-button menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></button>
+      <label class="search-box"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input id="searchInput" type="search" placeholder="Find a game..." aria-label="Search games"></label>
+      <button class="icon-button theme-toggle" id="themeToggle" aria-label="Switch color theme" title="Switch theme"><i class="fa-regular fa-sun"></i></button>
+      <button class="icon-button menu-toggle" id="menuToggle" aria-label="Open menu" aria-expanded="false"><i class="fa-solid fa-bars"></i></button>
     </div>
   </header>
-  <div class="mobile-menu" id="mobileMenu" hidden><a href="#all-games">All games</a><a href="#popular">Popular games</a><a href="#new-games">New games</a><button id="mobileTheme">Toggle light / dark mode</button></div>
+  <div class="mobile-menu" id="mobileMenu" hidden><a href="#all-games">All games</a><a href="#all-games">Popular games</a><a href="#new-games">New games</a><button id="mobileTheme"><i class="fa-solid fa-circle-half-stroke"></i> Toggle light / dark mode</button></div>
   <main class="page-shell">
     <section class="category-section" aria-label="Game categories"><div class="category-strip" id="categoryStrip"></div></section>
     <section class="games-section" id="all-games">
       <div class="section-heading compact"><div><h1 id="listHeading">All games</h1><p class="section-subtitle">Pick a game and let the fun begin!</p></div><span class="game-count" id="gameCount">0 games</span></div>
       <div class="game-grid" id="gameGrid"></div>
-      <div class="empty-state" id="emptyState" hidden><span>🎮</span><h3>No games found</h3><p>Try another search or category.</p><button class="text-button" id="resetFilters">Clear filters</button></div>
+      <div class="empty-state" id="emptyState" hidden><span><i class="fa-solid fa-gamepad"></i></span><h3>No games found</h3><p>Try another search or category.</p><button class="text-button" id="resetFilters">Clear filters</button></div>
     </section>
-    <section class="small-note" id="new-games"><span class="note-icon">🌱</span><div><strong>More happy games are growing!</strong><p>Fresh little adventures are coming soon.</p></div></section>
+    <section class="small-note" id="new-games"><span class="note-icon"><i class="fa-solid fa-seedling"></i></span><div><strong>More happy games are growing!</strong><p>Fresh little adventures are coming soon.</p></div></section>
   </main>
   <footer><a class="footer-brand" href="./">RPM.SPACE</a><span>Play • Smile • Repeat</span><span>© <span id="year"></span> RPM.SPACE</span></footer>
   <script src="./app.js"></script>
